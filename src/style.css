@@ -32,12 +32,11 @@
   display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: .5em; align-items: center;
   background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .4em .7em; position: relative;
 }
-.b-ico { width: 1.6em; height: 1.6em; color: var(--accent); display: inline-block; vertical-align: middle; }
+.b-ico { width: 2.2em; height: 2.2em; display: inline-block; vertical-align: middle; }
 .bar .b-ico { grid-column: 1; grid-row: 1 / 3; }
 .bar .b-name { grid-column: 2; grid-row: 1; }
 .bar .cells { grid-column: 2; grid-row: 2; }
 .bar .b-val { grid-column: 3; grid-row: 1 / 3; }
-.b-ico svg { width: 100%; height: 100%; }
 .b-name { font-weight: 700; font-size: .9em; }
 .b-val { font-weight: 800; font-size: 1.25em; text-align: right; min-width: 1.6em; }
 .b-val small { font-size: .55em; font-weight: 700; display: block; }
@@ -93,7 +92,15 @@
 .ending { display: flex; gap: 1em; align-items: center; text-align: left; max-width: 52em; margin: 0 auto 1em; padding: 1em 1.3em; border-radius: var(--radius); border: 3px solid var(--line); background: var(--card); }
 .ending h2 { font-size: 1.7em; margin: 0 0 .2em; }
 .ending p { margin: 0; }
-.e-mark { flex: 0 0 auto; width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; font-size: 1.6em; font-weight: 800; color: #fff; }
+.e-pic { flex: 0 0 auto; position: relative; width: min(17em, 38vw); }
+.e-pic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; }
+.e-mark { position: absolute; right: -.5em; bottom: -.5em; width: 1.7em; height: 1.7em; border-radius: 50%; display: grid; place-items: center; font-size: 1.4em; font-weight: 800; color: #fff; border: 3px solid var(--card); }
+@media (max-width: 600px) { .ending { flex-direction: column; text-align: center; } .e-pic { width: 100%; } }
+/* старт */
+.start-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2em; align-items: center; text-align: left; max-width: 1300px; margin: 0 auto 1em; }
+.start-top .visual img { max-height: 30vh; }
+.start-top h2 { font-size: 2.6em; margin: 0 0 .3em; }
+@media (max-width: 900px) { .start-top { grid-template-columns: 1fr; text-align: center; } }
 .ending.success { border-color: var(--ok); } .ending.success .e-mark { background: var(--ok); }
 .ending.hard { border-color: #c08a3e; } .ending.hard .e-mark { background: #c08a3e; }
 .ending.fail { border-color: var(--bad); } .ending.fail .e-mark { background: var(--bad); }

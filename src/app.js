@@ -1,14 +1,6 @@
 /* ===== ЛОГИКА «Переправа» ===== */
 "use strict";
 
-const RICON = {
-  people: '<circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4.5 3-7.5 7-7.5s7 3 7 7.5"/>',
-  supply: '<path d="M8 6c-2 3-3 6-3 9a7 7 0 0 0 14 0c0-3-1-6-3-9z"/><path d="M8 6h8M9 3h6l-1 3h-4z"/>',
-  time:   '<path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/>',
-  trust:  '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'
-};
-const ico = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${RICON[k]}</g></svg>`;
-
 let res = [];      // текущие значения ресурсов
 let journal = [];  // выбранные решения
 let stage = 0;
@@ -26,7 +18,7 @@ function bars(deltas) {
       const d = deltas ? deltas[i] : 0;
       const lvl = v === 0 ? "zero" : v <= 2 ? "low" : "";
       return h("div", { class: "bar " + lvl, title: r.hint },
-        h("span", { class: "b-ico", html: ico(r.key) }),
+        h("img", { class: "b-ico", src: r.icon, alt: "" }),
         h("span", { class: "b-name" }, r.name),
         h("span", { class: "cells", "aria-hidden": "true" }, cells),
         h("span", { class: "b-val", "aria-label": `${r.name}: ${v} из ${DATA.max}${levelWord(v) ? ", " + levelWord(v) : ""}` },
@@ -72,10 +64,11 @@ function startScreen() {
   document.getElementById("progress").textContent = "";
   show(h("section", { class: "screen" },
     h("div", { class: "hero" },
-      h("h2", {}, DATA.start.heading),
-      h("p", { class: "lead" }, DATA.start.text),
+      h("div", { class: "start-top" },
+        figure(DATA.start.img, DATA.start.imgAlt),
+        h("div", {}, h("h2", {}, DATA.start.heading), h("p", { class: "lead" }, DATA.start.text))),
       h("div", { class: "res-legend" }, DATA.resources.map((r) =>
-        h("div", {}, h("span", { class: "b-ico", html: ico(r.key) }), h("b", {}, r.name), h("span", {}, " — " + r.hint)))),
+        h("div", {}, h("img", { class: "b-ico", src: r.icon, alt: "" }), h("b", {}, r.name), h("span", {}, " — " + r.hint)))),
       h("p", { class: "note" }, DATA.start.note),
       h("div", { class: "actions" }, h("button", { class: "btn big", type: "button", onclick: () => stageScreen(0) }, DATA.start.button + " →"))
     ),
@@ -159,7 +152,7 @@ function finalScreen(failed) {
   show(h("section", { class: "screen" },
     h("div", { class: "hero" },
       h("div", { class: "ending " + key },
-        h("span", { class: "e-mark", "aria-hidden": "true" }, mark),
+        h("div", { class: "e-pic" }, h("img", { src: e.img, alt: e.alt }), h("span", { class: "e-mark", "aria-hidden": "true" }, mark)),
         h("div", {}, h("h2", {}, e.title), h("p", {}, e.text))),
       bars(),
       h("p", { class: "final-msg" }, "«" + DATA.moral + "»"),
