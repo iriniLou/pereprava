@@ -1,0 +1,103 @@
+@font-face { font-family: "Lora"; src: url(fonts/lora-cyr.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+@font-face { font-family: "Lora"; src: url(fonts/lora-lat.woff2) format("woff2"); font-weight: 400 700; unicode-range: U+0000-00FF, U+2000-206F, U+2190-21FF; font-display: swap; }
+@font-face { font-family: "Lora"; font-style: italic; src: url(fonts/lora-italic-cyr.woff2) format("woff2"); unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; font-display: swap; }
+/* ===== ОФОРМЛЕНИЕ «Переправа» (6–7 классы) ===== */
+:root {
+  --bg: #efe7d6;
+  --card: #fbf7ee;
+  --ink: #2f2a22;
+  --muted: #6d6455;
+  --line: #d9ccb2;
+  --accent: #3d5a40;      /* тёмно-зелёный, тайга */
+  --river: #7d9a9c;       /* приглушённая река */
+  --ok: #3d6b45;  --ok-bg: #e7efe2;
+  --bad: #a9523a; --bad-bg: #f6e6df;
+  --pick-bg: #e7efe2;
+  --focus: #7a3f8f;
+  --radius: 16px;
+  --vis-max: calc(100vh - 21em);
+  --font-head: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+.top h1 { color: var(--accent); }
+.st-title { font-size: 1.6em; margin: 0 0 .4em; }
+.st-text { font-size: 1.12em; margin: 0 0 .8em; }
+.note { color: var(--muted); max-width: 46em; margin: .8em auto; font-size: .95em; }
+
+/* полосы ресурсов */
+.bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5em; margin-bottom: clamp(10px, 1.5vh, 20px); }
+@media (max-width: 1000px) { .bars { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .bars { gap: .35em; } .bar { padding: .3em .5em; } .b-name { font-size: .78em; } .b-val { font-size: 1.05em; } }
+.bar {
+  display: grid; grid-template-columns: auto 1fr auto; grid-template-rows: auto auto; column-gap: .5em; align-items: center;
+  background: var(--card); border: 2px solid var(--line); border-radius: 12px; padding: .4em .7em; position: relative;
+}
+.b-ico { width: 1.6em; height: 1.6em; color: var(--accent); display: inline-block; vertical-align: middle; }
+.bar .b-ico { grid-column: 1; grid-row: 1 / 3; }
+.bar .b-name { grid-column: 2; grid-row: 1; }
+.bar .cells { grid-column: 2; grid-row: 2; }
+.bar .b-val { grid-column: 3; grid-row: 1 / 3; }
+.b-ico svg { width: 100%; height: 100%; }
+.b-name { font-weight: 700; font-size: .9em; }
+.b-val { font-weight: 800; font-size: 1.25em; text-align: right; min-width: 1.6em; }
+.b-val small { font-size: .55em; font-weight: 700; display: block; }
+.cells { display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px; }
+.cells i { height: .6em; border-radius: 2px; background: #e3d9c4; }
+.cells i.f { background: var(--accent); transition: background .4s; }
+.bar.low .cells i.f { background: #c08a3e; }
+.bar.low .b-val { color: #8a5a17; }
+.bar.zero { border-color: var(--bad); }
+.bar.zero .b-val { color: var(--bad); }
+.delta {
+  position: absolute; top: -.7em; right: -.3em; font-weight: 800; font-size: .85em;
+  padding: .05em .5em; border-radius: 999px; color: #fff; animation: popd .6s ease;
+}
+.delta.up { background: var(--ok); }
+.delta.down { background: var(--bad); }
+@keyframes popd { 0% { transform: translateY(6px) scale(.6); opacity: 0; } 100% { transform: none; opacity: 1; } }
+
+.chips { display: flex; flex-wrap: wrap; gap: .4em; margin-top: .5em; }
+.chip { padding: .15em .7em; border-radius: 999px; font-weight: 700; font-size: .9em; border: 2px solid var(--line); background: var(--card); }
+.chip.up { border-color: var(--ok); color: var(--ok); }
+.chip.down { border-color: var(--bad); color: var(--bad); }
+.chip.zero { color: var(--muted); }
+.warn { font-weight: 700; color: var(--bad); }
+
+/* легенда ресурсов на старте */
+.res-legend { display: grid; grid-template-columns: 1fr 1fr; gap: .5em 1.5em; max-width: 52em; margin: 0 auto; text-align: left; }
+.res-legend div { display: flex; gap: .5em; align-items: center; background: var(--card); padding: .5em .8em; border-radius: 12px; border: 2px solid var(--line); }
+.res-legend .b-ico { grid-row: auto; flex: 0 0 auto; }
+@media (max-width: 700px) { .res-legend { grid-template-columns: 1fr; } }
+
+/* река-путь */
+.track { margin-top: clamp(10px, 1.6vh, 22px); }
+.track svg { width: 100%; height: auto; max-height: 13vh; display: block; }
+.track .bank { fill: #b7a57f; }
+.track .river { fill: var(--river); }
+.track .wave { fill: none; stroke: rgba(255,255,255,.45); stroke-width: 2; }
+.track .route { stroke: #fff; stroke-width: 3; stroke-dasharray: 8 8; opacity: .8; }
+.track .bank-t { fill: #fff; font: 700 15px var(--font-body); }
+.track .mk circle { fill: #fbf7ee; stroke: #fff; stroke-width: 3; }
+.track .mk text { font: 800 17px var(--font-body); fill: var(--muted); }
+.track .mk .lbl { font: 600 13px var(--font-body); fill: #fff; }
+.track .mk.done circle { fill: var(--accent); }
+.track .mk.done text:not(.lbl) { fill: #fff; }
+.track .mk.cur circle { fill: #fff; stroke: var(--accent); stroke-width: 5; }
+.track .mk.cur text:not(.lbl) { fill: var(--accent); }
+.track .boat { transition: transform .8s ease; }
+.track .boat path { fill: #6b4a2b; }
+.track .boat .sail { fill: #f3ead6; }
+@media (max-width: 700px) { .track .mk .lbl { display: none; } }
+
+/* финал */
+.ending { display: flex; gap: 1em; align-items: center; text-align: left; max-width: 52em; margin: 0 auto 1em; padding: 1em 1.3em; border-radius: var(--radius); border: 3px solid var(--line); background: var(--card); }
+.ending h2 { font-size: 1.7em; margin: 0 0 .2em; }
+.ending p { margin: 0; }
+.e-mark { flex: 0 0 auto; width: 2.2em; height: 2.2em; border-radius: 50%; display: grid; place-items: center; font-size: 1.6em; font-weight: 800; color: #fff; }
+.ending.success { border-color: var(--ok); } .ending.success .e-mark { background: var(--ok); }
+.ending.hard { border-color: #c08a3e; } .ending.hard .e-mark { background: #c08a3e; }
+.ending.fail { border-color: var(--bad); } .ending.fail .e-mark { background: var(--bad); }
+.journal { text-align: left; max-width: 60em; margin: 1em auto 0; padding: .8em 1.2em .8em 2.4em; background: var(--card); border-radius: var(--radius); border: 2px solid var(--line); }
+.journal li { margin: .4em 0; }
+.j-cons { color: var(--muted); font-size: .92em; }
+.j-d { white-space: nowrap; }
